@@ -1,0 +1,14 @@
+# Only the reviewed public demonstration and its documentation.
+*
+!/.gitignore
+!/app.js
+!/index.html
+!/lab.css
+!/lab.js
+!/lab.test.mjs
+!/LICENSE
+!/package.json
+!/README.md
+!/.github/
+!/.github/workflows/
+!/.github/workflows/ci.yml

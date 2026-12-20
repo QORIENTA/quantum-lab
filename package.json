@@ -1,0 +1,10 @@
+{
+  "name": "@qorienta/quantum-lab",
+  "version": "1.0.0",
+  "description": "Two local browser exercises on short-lived encryption keys and random bytes.",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "scripts": {
+    "test": "node --test"
+  }
+}

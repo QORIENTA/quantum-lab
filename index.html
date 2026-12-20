@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Experiment with a short-lived AES key and 128 random bits in two local browser exercises from QORIENTA.">
+  <title>Key lifetime and random bits · QORIENTA Lab</title>
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="lab.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Lab navigation">
+      <a class="brand" href="#top">
+        <svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3">
+          <circle cx="19" cy="19" r="13.5"/>
+          <path d="M20 21 35 36"/>
+          <ellipse cx="19" cy="19" rx="19" ry="5.7" transform="rotate(-30 19 19)" stroke-width="1.5"/>
+        </svg>
+        QORIENTA
+      </a>
+      <a href="#randomness">Random bits</a>
+      <a href="https://qorienta.com/lab">Full lab <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="top" class="wrap">
+    <div class="intro">
+      <p class="label">Browser lab &nbsp; / &nbsp; 01</p>
+      <h1>How long can you read a message?</h1>
+      <p>Give a temporary key a lifetime, decrypt a sample message, then try again after the timer runs out. Everything runs in this tab.</p>
+    </div>
+    <noscript>Enable JavaScript to run these exercises.</noscript>
+    <p id="notice" role="alert" hidden></p>
+    <section class="board" aria-label="Key lifetime experiment">
+      <div class="timer">
+        <h2>Key lifetime</h2>
+        <fieldset id="lifetime" disabled>
+          <legend class="sr">Choose a key lifetime</legend>
+          <label><input name="duration" type="radio" value="10"><span>10 s</span></label>
+          <label><input name="duration" type="radio" value="30" checked><span>30 s</span></label>
+          <label><input name="duration" type="radio" value="60"><span>60 s</span></label>
+        </fieldset>
+        <div class="dial">
+          <svg aria-hidden="true" viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="93" stroke="#28405a"/>
+            <circle id="progress" cx="100" cy="100" r="93" stroke="currentColor" pathLength="1"
+              stroke-dasharray="1" stroke-linecap="round" transform="rotate(-90 100 100)"/>
+          </svg>
+          <strong role="timer" id="clock">30 s</strong>
+          <span id="state">Ready</span>
+        </div>
+        <button class="start" id="start" disabled>Start experiment</button>
+      </div>
+      <div class="record">
+        <h2>Sample message</h2>
+        <p id="sample"></p>
+        <div class="stats">
+          <span>AES-256-GCM</span>
+          <span>Non-exportable key</span>
+        </div>
+        <div class="output">
+          <h3>Ciphertext and authentication tag</h3>
+          <code id="sealed">Start to encrypt the sample.</code>
+          <h3>Initialization vector (IV)</h3>
+          <code id="iv">—</code>
+        </div>
+        <div class="actions">
+          <button id="read" disabled>Decrypt sample</button>
+          <button id="end" disabled>End early</button>
+        </div>
+        <p class="outcome" id="result" role="status" aria-atomic="true">Start the experiment to create a new key.</p>
+      </div>
+    </section>
+    <details>
+      <summary>What actually expires?</summary>
+      <p>The browser creates a fresh AES key and encrypts the fixed sample once. The timer starts when the ciphertext is ready. At the deadline, the app stops accepting reads and drops its key reference on the next check. The ciphertext remains visible until you start again.</p>
+      <p>This is an application rule. AES has no built-in timer. Dropping a reference cannot guarantee memory erasure or retract plaintext someone already copied. A new run creates a different key and ciphertext.</p>
+    </details>
+
+    <section id="randomness" aria-labelledby="bits-title">
+      <div>
+        <p class="label">Browser lab &nbsp; / &nbsp; 02</p>
+        <h2 id="bits-title">Look inside 16 random bytes</h2>
+        <p>Read each row from left to right. Every eight squares represent one byte. Generate a new sample and watch how the balance of zeros and ones changes.</p>
+        <button id="resample" disabled>Generate new sample</button>
+      </div>
+      <div class="bits">
+        <div id="grid" aria-hidden="true"></div>
+        <div role="status" aria-atomic="true">
+          <div class="counts">
+            <span id="ones">Ones</span>
+            <span id="zeros">Zeros</span>
+          </div>
+          <code id="hex"></code>
+        </div>
+      </div>
+    </section>
+    <p class="scope">The grid uses the browser’s random number generator, independently of the key exercise. It shows neither key material nor quantum measurements. A balanced sample alone cannot establish randomness quality.</p>
+  </main>
+  <footer><div class="wrap">QORIENTA <span>Educational exercises · Web Crypto</span></div></footer>
+</body>
+</html>
